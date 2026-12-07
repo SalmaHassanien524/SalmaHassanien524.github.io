@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salma Hassanien · QA Analyst &amp; Data Analyst</title>
+<meta name="description" content="Salma Hassanien: QA Analyst and Data Analyst in Austin, TX. Manual and automated testing, API testing, SQL data validation.">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --ink: #1c1b1a;
+    --ink-2: #57534e;
+    --ink-3: #8a847c;
+    --line: #e7e3dd;
+    --accent: #1d5fbf;
+    --accent-soft: #e8f0fb;
+    --radius: 10px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(251,250,248,.92);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .name { font-weight: 700; color: var(--ink); }
+  nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--ink-2); }
+
+  /* hero */
+  header.hero { padding: 88px 0 64px; }
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; margin: 0 0 20px; letter-spacing: -.02em; }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 680px; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .btn:hover { text-decoration: none; border-color: var(--ink-3); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #174f9f; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px;
+           border-top: 1px solid var(--line); padding-top: 28px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; }
+  .stat span { color: var(--ink-2); font-size: 14px; }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .section-intro { color: var(--ink-2); margin: 0 0 36px; max-width: 640px; }
+
+  /* projects */
+  .project { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: start;
+             background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+             padding: 32px; margin-bottom: 24px; }
+  .project > * { min-width: 0; }
+  .project h3 { font-size: 22px; margin: 0 0 4px; }
+  .project .kind { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin: 0 0 14px; }
+  .project p { margin: 0 0 14px; color: var(--ink-2); }
+  .project ul { margin: 0 0 18px; padding-left: 18px; color: var(--ink-2); }
+  .project li { margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: #174f9f; }
+  .links a { font-weight: 600; margin-right: 18px; font-size: 15px; }
+  .figure { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .figure img { display: block; width: 100%; height: auto; }
+  .figure figcaption { font-size: 13px; color: var(--ink-3); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px;
+             border-radius: 0 8px 8px 0; font-size: 15px; color: var(--ink); margin: 0 0 16px; }
+  pre { margin: 0; background: #1f2328; color: #e6edf3; border-radius: 8px; padding: 18px; font-size: 13px;
+        line-height: 1.55; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre .ok { color: #7ee787; } pre .xf { color: #f0b72f; } pre .dim { color: #8b949e; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mini .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .mini h4 { margin: 0 0 6px; font-size: 17px; }
+  .mini p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+
+  /* experience */
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: 0; }
+  .job .when { color: var(--ink-3); font-size: 15px; }
+  .job h3 { margin: 0; font-size: 19px; }
+  .job .where { color: var(--ink-2); margin: 2px 0 12px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+  .job li { margin-bottom: 6px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .skills h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin: 0 0 10px; }
+  .skills ul { list-style: none; margin: 0; padding: 0; }
+  .skills li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+
+  /* education */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .edu .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .edu b { display: block; }
+  .edu span { color: var(--ink-2); font-size: 15px; }
+
+  /* contact */
+  .contact { text-align: center; padding: 80px 0 96px; }
+  .contact p { color: var(--ink-2); font-size: 18px; margin: 0 auto 28px; max-width: 560px; }
+  .contact .actions { justify-content: center; }
+  footer { text-align: center; color: var(--ink-3); font-size: 14px; padding: 24px 0 40px; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .project, .job, .edu { grid-template-columns: 1fr; }
+    .project { padding: 22px; gap: 22px; }
+    .mini, .skills { grid-template-columns: 1fr; }
+    header.hero { padding: 56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Salma Hassanien</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">QA Analyst · Data Analyst · Austin, TX</p>
+    <h1>I find the bugs and bad data<br>before your users do.</h1>
+    <p class="lede">
+      I've spent 2+ years testing web applications at Ingenium Engineering: writing test cases,
+      tracking defects to closure, and using SQL to prove that what users see matches what's in the
+      database. I also build automated test suites in Python and turn messy data into clear answers.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="Salma_Hassanien_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/SalmaHassanien524">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/salmahassanien">LinkedIn</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2+ yrs</b><span>QA / data experience</span></div>
+      <div class="stat"><b>200+</b><span>test cases designed</span></div>
+      <div class="stat"><b>150+</b><span>defects tracked to closure</span></div>
+      <div class="stat"><b>3.8</b><span>GPA, A.S. Computer Science</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="section-intro">Each one is on GitHub with the code, the tests, and the documents behind it.</p>
+
+    <article class="project">
+      <div>
+        <p class="kind">API testing · Test automation</p>
+        <h3>Library Loans API: Test Automation</h3>
+        <p>
+          A full QA cycle for a REST API: test plan, requirements traceability, an automated Pytest
+          suite, SQL checks on the database behind it, and a Postman collection.
+        </p>
+        <ul>
+          <li><b>44 test cases, 71 runs</b> covering 8 of 8 requirements</li>
+          <li>Boundary value analysis caught an off-by-one in the 3-loan limit and an uncapped late fee</li>
+          <li>SQL reconciliation checks that stock always equals copies minus open loans</li>
+          <li>Open defects stay visible in every run without breaking the build (<code>xfail</code>, strict)</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pytest</span><span class="tag">REST API</span>
+          <span class="tag">SQL</span><span class="tag">Postman</span><span class="tag">JSON Schema</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/SalmaHassanien524/library-api-testing">Code &amp; docs →</a>
+          <a href="https://github.com/SalmaHassanien524/library-api-testing/blob/main/docs/bug-reports.md">Bug reports →</a>
+        </div>
+      </div>
+      <div>
+        <pre><span class="dim">$ pytest</span>
+tests/test_smoke.py <span class="ok">..</span>
+tests/test_books.py <span class="ok">..................</span><span class="xf">x</span><span class="ok">.</span>
+tests/test_members.py <span class="ok">.........</span>
+tests/test_loans.py <span class="ok">.....</span><span class="xf">x</span><span class="ok">.......</span>
+tests/test_late_fees.py <span class="ok">......</span><span class="xf">xxx</span><span class="ok">.</span>
+tests/test_db_validation.py <span class="ok">.......</span>
+tests/test_contract.py <span class="ok">.......</span>
+
+<span class="xf">XFAIL</span> BUG-001: late fee is not capped at $10.00
+<span class="xf">XFAIL</span> BUG-002: title search is case-sensitive
+<span class="xf">XFAIL</span> BUG-003: member can borrow a 4th book
+
+<span class="ok">66 passed</span>, <span class="xf">5 xfailed</span> in 0.45s</pre>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <p class="kind">Data analysis · Data quality</p>
+        <h3>Austin Animal Center: 11 Years of Shelter Data</h3>
+        <p>
+          SQL and Python analysis of 173,812 animal intakes from the City of Austin's open data,
+          starting with a data quality audit.
+        </p>
+        <p class="callout">
+          The audit found that the outcomes dataset, published as covering 2013–2025, stops being
+          complete in October 2018. Used as-is, it overstates 2018's live release rate and leaves 47% of
+          animals with no outcome.
+        </p>
+        <ul>
+          <li>12 automated quality checks across 5 dimensions, each with the action taken</li>
+          <li>Matched intakes to outcomes for 13,487 repeat visitors using <code>LEAD()</code> and <code>ROW_NUMBER()</code></li>
+          <li>Findings on volume, seasonality, live release rate, and time to adoption</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">pandas</span>
+          <span class="tag">matplotlib</span><span class="tag">Data quality</span><span class="tag">Pytest</span>
+        </div>
+        <div class="links">
+          <a href="https://github.com/SalmaHassanien524/austin-animal-shelter-analysis">Analysis →</a>
+          <a href="https://github.com/SalmaHassanien524/austin-animal-shelter-analysis/blob/main/reports/data-quality-report.md">Quality report →</a>
+        </div>
+      </div>
+      <figure class="figure" style="margin:0">
+        <img src="assets/shelter-intakes.png" alt="Line chart of yearly dog and cat intakes, 2014 to 2024. Both fall sharply in 2020; cats overtake dogs in 2023." loading="lazy">
+        <figcaption>Intakes fell by about a third after 2020, and cats now outnumber dogs.</figcaption>
+      </figure>
+    </article>
+
+    <div class="mini">
+      <div class="card">
+        <h4>QA Portfolio: E-Commerce</h4>
+        <p>Test plan, 33 manual test cases, 6 bug reports, SQL validation, and Selenium smoke and regression suites for a demo store.</p>
+        <a href="https://github.com/SalmaHassanien524/qa-portfolio">View on GitHub →</a>
+      </div>
+      <div class="card">
+        <h4>Library Management System</h4>
+        <p>Oracle database with SQL queries, PL/SQL programs, and stored procedures, plus data validation and query tuning.</p>
+        <span style="color:var(--ink-3);font-size:15px">Oracle SQL · PL/SQL</span>
+      </div>
+      <div class="card">
+        <h4>Financial Data Filter</h4>
+        <p>React app that pulls Apple's income statements from a financial API and lets users filter and sort the results.</p>
+        <a href="https://github.com/SalmaHassanien524/FINANCIAL-DATA-FILTER">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">Jan 2024 – Present<br>Remote</div>
+      <div>
+        <h3>Quality Assurance (QA) / Data Analyst</h3>
+        <p class="where">Ingenium Engineering Inc.</p>
+        <ul>
+          <li>Run manual and functional testing of web applications across 2-week Agile sprints</li>
+          <li>Design and maintain 200+ test cases covering positive, negative, boundary, and functional scenarios</li>
+          <li>Triage and reproduce reported bugs, and track 150+ defects to closure with developers</li>
+          <li>Validate data between the UI and the backend database with SQL</li>
+          <li>Report test results and release risks to developers and stakeholders</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Aug 2018 – Apr 2020<br>Egypt</div>
+      <div>
+        <h3>Legal Research &amp; Administrative Specialist</h3>
+        <p class="where">Shahieed Law Firm</p>
+        <ul>
+          <li>Managed large volumes of confidential records with a high level of accuracy</li>
+          <li>Researched complex documentation and kept electronic records accurate across workstreams</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="section-intro">What I use day to day, and in the projects above.</p>
+    <div class="skills">
+      <div>
+        <h3>Quality assurance</h3>
+        <ul>
+          <li>Manual &amp; functional testing</li>
+          <li>Regression &amp; smoke testing</li>
+          <li>Test case design (BVA, equivalence)</li>
+          <li>Defect tracking &amp; triage</li>
+          <li>API testing · UAT</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data</h3>
+        <ul>
+          <li>SQL · Oracle SQL · PL/SQL</li>
+          <li>SQLite · window functions · CTEs</li>
+          <li>Data validation &amp; data quality</li>
+          <li>Python · pandas · matplotlib</li>
+          <li>Microsoft Excel</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Automation &amp; tools</h3>
+        <ul>
+          <li>Pytest · Selenium WebDriver · JUnit</li>
+          <li>Postman · JSON Schema</li>
+          <li>Jira · Git · GitHub · Docker</li>
+          <li>Java · JavaScript · React</li>
+          <li>Agile / Scrum · SDLC · STLC</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="card"><b>B.A.S. Software Development</b><span>Austin Community College · expected 2027</span></div>
+      <div class="card"><b>A.S. Computer Science · GPA 3.8</b><span>Austin Community College · Dec 2024</span></div>
+      <div class="card"><b>ISTQB Certified Tester, Foundation Level</b><span>In progress</span></div>
+      <div class="card"><b>LL.B. (Bachelor of Laws)</b><span>Zagazig University, Egypt · 2018</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for QA Analyst, QA Tester, and Data Analyst roles in Austin or remote. U.S. citizen.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:Salmahassanien32@gmail.com">Salmahassanien32@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/salmahassanien">LinkedIn</a>
+      <a class="btn" href="Salma_Hassanien_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Salma Hassanien</footer>
+
+</body>
+</html>
